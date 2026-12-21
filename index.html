@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TicketBox</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
     <header>
         <strong>TicketBox</strong>
-        <button disabled>+ Add Ticket</button>
+        <button id="addTicket"> + Add Ticket</button>
     </header>
     <nav>
         <span aria-current="page">Collection</span>
@@ -17,6 +18,35 @@
         <span>Settings</span>
     </nav>
     <main>
+        <form id="ticketForm" hidden>
+            <h2>Add Ticket</h2>
+            <label>Movie name *<input name="movie" required pattern=".*\S.*"></label>
+            <label>Cinema Hall name *<input name="cinema" required pattern=".*\S.*"></label>
+            <label>City or Location *<input name="city" required pattern=".*\S.*"></label>
+            <label>Date watched *<input type="date" name="watched" required></label>
+            <label>Showtime<input type="time" name="showtime"></label>
+            <label>Seat Number<input name="seat"></label>
+            <label>Ticket Price ($)<input type="number" name="price" min="0" step="0.01"></label>
+
+            <label>Personal rating
+                <select name="rating">
+                    <option value="">Unrated</option>
+                    <option value>1</option>
+                    <option value>2</option>
+                    <option value>3</option>
+                    <option value>4</option>
+                    <option value>5</option>
+
+                    <label class="wide">Personal memory<textarea name="memory"  rows="3"></textarea></label>
+                    <label class="wide">Poster or ticket photograph (JPEG, PNG or WebP, up to 1 MB)
+                          <input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+                </select>
+            </label>
+            <div class="wide">
+                <button>Create Ticket</button>
+                <button type="button" id="cancel">Cancel</button>
+            </div>
+        </form>
         <h1>My collection</h1>
         <p>No tickets added yet.</p>
     </main>
