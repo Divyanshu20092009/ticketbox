@@ -79,6 +79,42 @@ form:not([hidden]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+article {
+  background: #e68dbc;
+  color: #31281f;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+article img {
+  float: left;
+  width: 32%;
+  max-height: 160px;
+  object-fit: contain;
+  margin: 0 14px 12px 0;
+}
+
+article p {
+  margin: 8px 0 0;
+}
+
+#collection {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 32px;
+}
+
+.details {
+  border-top: 1px dashed #94764b;
+  padding-top: 10px;
+  white-space: pre-line;
+  clear: both;
+}
+
+
 h2 {
   margin: 0;
   line-height: 1.25;
