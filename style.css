@@ -27,8 +27,6 @@ header button {
 }
 
   button {
-    position: absolute;
-    right: 0;
     cursor: pointer;
     background: #b99a6b;
     color: #211b14;
