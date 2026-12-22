@@ -41,6 +41,9 @@
             <label class="wide">Personal memory<textarea name="memory"  rows="3"></textarea></label>
                     <label class="wide">Poster or ticket photograph (JPEG, PNG or WebP, up to 1 MB)
                           <input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+                    <label class="wide" hidden>
+                        <input type="checkBox" id="removePhoto"> Remove photograph
+                    </label>
             <div class="wide">
                 <button>Create Ticket</button>
                 <button type="button" id="cancel">Cancel</button>
@@ -55,6 +58,7 @@
                 <h2></h2>
                 <p></p>
                 <p class="details"></p>
+                <button class="edit">Edit</button>
             </article>
         </template>
     </main>

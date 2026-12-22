@@ -1,13 +1,17 @@
 const addTicket = document.querySelector("#addTicket");
 let tickets = [];
+let editing = null;
 const names = ["movie", "city", "showtime", "cinema", "watched", "seat", "price", "rating", "memory"];
 const ticketForm = document.querySelector("#ticketForm");
+const heading = ticketForm.querySelector("h2");
+const submitButton = ticketForm.querySelector("button");
 const cancel = document.querySelector("#cancel");
 const fields = ticketForm.elements;
 const collection = document.querySelector("#collection");
 const ticket = document.querySelector("#ticket");
 const storageKey = "ticketbox-tickets";
 const empty = document.querySelector("#empty");
+const removePhoto = document.querySelector("#removePhoto");
 
 function restoreTickets() {
     try {
@@ -58,15 +62,33 @@ function saveTickets(updated) {
 
 
 
-function showForm() {
+function showForm(record = null) {
+    closeForm();
+
+    if (record) {
+        editing = record;
+
+        for (const name of names) {
+            fields[name].value = record[name];
+        }
+
+        heading.textContent = "Edit ticket";
+        submitButton.textContent = "save Changes"
+        removePhoto.parentElement.hidden = !record.photo;
+    }
+
     ticketForm.hidden = false;
     fields.movie.focus();
 }
 
 function closeForm() {
+    editing = null;
+    heading.textContent = "Add ticket";
+    submitButton.textContent = "Create Ticket"
     ticketForm.reset();
     fields.photo.setCustomValidity("");
     ticketForm.hidden =  true;
+    removePhoto.parentElement.hidden = true;
     addTicket.focus();
 }
 
@@ -83,6 +105,7 @@ function validatePhoto() {
         photo.setCustomValidity("Choose an image of 1 MB or less.");
     }
 
+    removePhoto.parentElement.hidden = !editing || !editing.photo || Boolean(file);
     photo.reportValidity();
 }
 
@@ -130,6 +153,8 @@ if (record.photo) {
         summary.textContent += "\n" + memory; 
     }
 
+    card.querySelector(".edit").onclick = () => showForm(record);
+
     return card;
 }
 
@@ -151,7 +176,7 @@ function submitTicket(event) {
      }
 
     if (!file) {
-        record.photo = "";
+        record.photo = editing && !removePhoto.checked ? editing.photo : "";
         saveTicket(record);
         return;
     }
@@ -177,7 +202,11 @@ function submitTicket(event) {
 
 function saveTicket(record) {
     const updated = tickets.slice();
-    updated.push(record);
+    if (editing) {
+        updated[tickets.indexOf(editing)] = record;
+    } else {
+        updated.push(record);
+    }
 
     if (saveTickets(updated)) {
         closeForm();
@@ -194,7 +223,7 @@ for (const record of tickets) {
 }
 
 
-addTicket.addEventListener("click", showForm);
+addTicket.addEventListener("click", () => showForm());
 cancel.addEventListener("click", closeForm);
 ticketForm.addEventListener("submit", submitTicket);
 fields.photo.addEventListener("change", validatePhoto);

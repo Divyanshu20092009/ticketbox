@@ -97,6 +97,13 @@ article p {
   margin: 8px 0 0;
 }
 
+article button {
+  margin-top: 14px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid #94764b
+}
+
 #collection {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
@@ -122,7 +129,7 @@ form h2, .wide {
   grid-column: 1 / -1;
 }
 
-input, select, textarea {
+input:not([type="checkbox"]), select,  textarea    {
   width: 100%;
   margin-top: 4px;
   padding: 9px;
