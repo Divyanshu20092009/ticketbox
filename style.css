@@ -40,9 +40,18 @@ header button {
 
 nav {
     display: flex;
+    align-items: start;
     gap: 30px;
     color: #bcb7af;
     border-bottom: 2px solid #242424;
+}
+
+nav button {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  border-radius: 0;
 }
 
 h1 {
@@ -50,7 +59,7 @@ h1 {
   margin: 46px 0 24px;
 }
 
-[aria-current] {
+[aria-pressed="true"] {
     color: #b99a6b;
     border-bottom: 2px solid;
     padding-bottom: 12px;
@@ -104,7 +113,31 @@ article button {
   border: 1px solid #94764b
 }
 
-#filters:not([hidden]) {
+#summary div {
+    background: #242424;
+    padding: 16px;
+    overflow-wrap: anywhere;
+}
+
+#summary strong {
+    display: block;
+    color: #b99a6b;
+    font-size: 24px;
+}
+
+#activity label {
+    display: grid;
+    grid-template-columns: 48px 1fr 32px;
+    align-items: center;
+    gap: 12px;
+}
+
+progress {
+    width: 100%;
+    accent-color: #b99a6b;
+}
+
+#filters:not([hidden]), #summary {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;

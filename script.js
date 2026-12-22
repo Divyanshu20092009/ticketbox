@@ -14,7 +14,9 @@ const empty = document.querySelector("#empty");
 const removePhoto = document.querySelector("#removePhoto");
 
 const filters = document.querySelector("#filters");
-const [search, year, cinema] = filters.children;
+const [search, year, cinema, sort] = filters.children;
+const [collectionTab, statsTab] = document.querySelectorAll("nav button");
+const [library, statistics] = document.querySelectorAll("main section");
 
 function restoreTickets() {
     try {
@@ -75,6 +77,7 @@ function saveTickets(updated, created = false) {
 
 
 function showForm(record = null) {
+    showStatistics(false);
     closeForm();
 
     if (record) {
@@ -244,7 +247,7 @@ function cinemaName(record) {
 
 function updateOptions(select, values)  {
     const previous = select.value;
-    select.option.length = 1;
+    select.options.length = 1;
 
     for( const label of values) {
         const option = new Option(label, label.toLowerCase());
@@ -260,12 +263,13 @@ function refreshCollection() {
     for (const record of tickets) {
         years.add(record.watched.slice(0, 4));
         const name = cinemaName(record);
-        cinemas.set(name.toLocaleLowerCase(), name);
+        cinemas.set(name.toLowerCase(), name);
     }
 
     const latestFirst = [...years].sort().reverse();
     updateOptions(year, latestFirst);
     updateOptions(cinema, cinemas.values());
+    renderStatistics(cinemas.size, latestFirst[0]);
     renderCollection();
 }
 
@@ -274,7 +278,7 @@ function refreshCollection() {
 
 function renderCollection() {
 collection.replaceChildren();
-filters.hidden = ticket.length === 0;
+filters.hidden = tickets.length === 0;
 
 const query = search.value.trim().toLowerCase();
 const matches = tickets.filter(record => {
@@ -288,10 +292,10 @@ if (sort.value === "rating") {
     matches.sort((a, b) => Number(b.rating) - Number(a.rating));
 } else {
     const direction = sort.value === "oldest" ? 1 : -1;
-    matches.sort((a, b) => direction * a.watched.localCompare(b.watched));
+    matches.sort((a, b) => direction * a.watched.localeCompare(b.watched));
 }
 
-empty.hidden = tickets.length > 0;
+empty.hidden = matches.length > 0;
 empty.textContent = tickets.length ? "No matching tickets." : "No tickets added yet.";
 
 for (const record of matches) {
@@ -299,6 +303,64 @@ for (const record of matches) {
 }
 }
 
+function showStatistics(active) {
+    statistics.hidden = !active;
+    library.hidden = active;
+    ticketForm.style.display = active ? "none" : "";
+    collectionTab.setAttribute("aria-pressed", !active);
+    statsTab.setAttribute("aria-pressed", active);
+}
+
+function renderStatistics(cinemaCount, latestYear) {
+
+    const visits = Array(12).fill(0);
+
+    
+    let total = 0;
+    let ratings = 0;
+    let rated = 0;
+
+for (const record of tickets) {
+
+    if (record.watched.startsWith(latestYear)) {
+    visits[Number(record.watched.slice(5, 7)) - 1]++;
+}
+
+
+    total += Number(record.price);
+
+    if (record.rating) {
+        ratings += Number(record.rating);
+        rated++;
+    }
+}
+
+document.querySelector("#movies").textContent = tickets.length;
+document.querySelector("#cinemas").textContent = cinemaCount;
+document.querySelector("#spent").textContent = "$" + total.toLocaleString("en-US", { maximumFractionDigits: 2 });
+document.querySelector("#average").textContent = rated ? (ratings / rated).toFixed(1) + "/5" : "—";
+
+const activity = document.querySelector("#activity");
+activity.replaceChildren();
+
+document.querySelector("#activityTitle").textContent = latestYear ? "Monthly activity · " + latestYear : "No activity yet.";
+
+if (latestYear) {
+    const months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+    visits.forEach((count, month) => {
+    const row = document.createElement("label");
+    const bar = document.createElement("progress");
+    bar.max = Math.max(...visits);
+    bar.value = count;
+    row.append(months[month], bar, count);
+    activity.append(row);
+});
+}
+
+}
+
+collectionTab.onclick = () => showStatistics(false);
+statsTab.onclick = () => showStatistics(true);
 
 addTicket.addEventListener("click", () => showForm());
 cancel.addEventListener("click", closeForm);
