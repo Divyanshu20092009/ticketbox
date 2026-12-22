@@ -37,6 +37,15 @@
                     <option>4</option>
                     <option>5</option>
                 </select>
+
+                <select aria-label="Sort tickets">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Object first</option>
+                    <option value="rating">Highest rated</option>
+                </select>
+
+
+
             </label>
             <label class="wide">Personal memory<textarea name="memory"  rows="3"></textarea></label>
                     <label class="wide">Poster or ticket photograph (JPEG, PNG or WebP, up to 1 MB)
@@ -50,6 +59,15 @@
             </div>
         </form>
         <h1>My collection</h1>
+        <div id="filters" hidden>
+            <select aria-label="cinema">
+                <option value="">All cinemas</option>
+            </select>
+            <input type="search" aria-label="Search by Movie, cinema or city" placeholder="movie, cinema or city">
+        </div>
+        <select aria-label="Year">
+            <option value"">All years</option>
+        </select>
         <p id="empty">No tickets added yet.</p>
         <div id="collection"></div>
         <template id="ticket">

@@ -104,6 +104,13 @@ article button {
   border: 1px solid #94764b
 }
 
+#filters:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
 #collection {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));

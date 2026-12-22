@@ -13,6 +13,9 @@ const storageKey = "ticketbox-tickets";
 const empty = document.querySelector("#empty");
 const removePhoto = document.querySelector("#removePhoto");
 
+const filters = document.querySelector("#filters");
+const [search, year, cinema] = filters.children;
+
 function restoreTickets() {
     try {
         const saved = localStorage.getItem(storageKey);
@@ -37,7 +40,7 @@ function restoreTickets() {
         }
 
          tickets = records;
-        renderCollection();
+        refreshCollection();
     } catch {
         addTicket.disabled = true;
         empty.textContent = "Could not read your tickets. saving is disabled to protect Your data";
@@ -46,15 +49,24 @@ function restoreTickets() {
 
 
 
-function saveTickets(updated) {
+function saveTickets(updated, created = false) {
     try{
         localStorage.setItem(storageKey, JSON.stringify(updated));
     } catch {
         alert( " could not save changes. check broswer storage space and permissions.");
         return false;
     }
+
+    if (created) {
+        search.value = "";
+        year.value = "";
+        cinema.value = "";
+    }
+
+
+
     tickets = updated;
-    renderCollection();
+    refreshCollection();
     return true;
 }
 
@@ -122,7 +134,7 @@ if (record.photo) {
 
 
     card.querySelector("h2").textContent = record.movie;
-    card.querySelector("p").textContent = record.cinema + " ," + record.city;
+    card.querySelector("p").textContent = cinemaName(record);
 
     const date = new Date(record.watched).toLocaleDateString("en-GB", {
         dateStyle: "long",
@@ -209,7 +221,7 @@ function saveTicket(record) {
         updated.push(record);
     }
 
-    if (saveTickets(updated)) {
+    if (saveTickets(updated, !editing)) {
         closeForm();
     }
 }
@@ -226,14 +238,63 @@ function deleteTicket(record) {
     }
 }
 
+function cinemaName(record) {
+    return record.cinema.trim() + "," + record.city.trim()
+}
+
+function updateOptions(select, values)  {
+    const previous = select.value;
+    select.option.length = 1;
+
+    for( const label of values) {
+        const option = new Option(label, label.toLowerCase());
+        select.add(option);
+        option.selected = option.value === previous;
+    }
+}
+
+function refreshCollection() {
+    const years = new Set();
+    const cinemas = new Map();
+
+    for (const record of tickets) {
+        years.add(record.watched.slice(0, 4));
+        const name = cinemaName(record);
+        cinemas.set(name.toLocaleLowerCase(), name);
+    }
+
+    const latestFirst = [...years].sort().reverse();
+    updateOptions(year, latestFirst);
+    updateOptions(cinema, cinemas.values());
+    renderCollection();
+}
+
 
 
 
 function renderCollection() {
 collection.replaceChildren();
-empty.hidden = tickets.length > 0;
+filters.hidden = ticket.length === 0;
 
-for (const record of tickets) {
+const query = search.value.trim().toLowerCase();
+const matches = tickets.filter(record => {
+    const location = cinemaName(record).toLowerCase();
+    const text = record.movie.toLowerCase() + " " + location;
+    return text.includes(query) && record.watched.startsWith(year.value)
+        && (!cinema.value || location === cinema.value);
+});
+
+if (sort.value === "rating") {
+    matches.sort((a, b) => Number(b.rating) - Number(a.rating));
+} else {
+    const direction = sort.value === "oldest" ? 1 : -1;
+    matches.sort((a, b) => direction * a.watched.localCompare(b.watched));
+}
+
+empty.hidden = tickets.length > 0;
+empty.textContent = tickets.length ? "No matching tickets." : "No tickets added yet.";
+
+for (const record of matches) {
     collection.append(createTicket(record));
 }
 }
@@ -243,4 +304,5 @@ addTicket.addEventListener("click", () => showForm());
 cancel.addEventListener("click", closeForm);
 ticketForm.addEventListener("submit", submitTicket);
 fields.photo.addEventListener("change", validatePhoto);
+filters.addEventListener("input", renderCollection);
 restoreTickets();
