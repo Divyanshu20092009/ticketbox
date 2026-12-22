@@ -154,6 +154,7 @@ if (record.photo) {
     }
 
     card.querySelector(".edit").onclick = () => showForm(record);
+    card.querySelector(".delete").onclick = () => deleteTicket(record);
 
     return card;
 }
@@ -212,6 +213,21 @@ function saveTicket(record) {
         closeForm();
     }
 }
+
+function deleteTicket(record) {
+    if (!confirm("Delete this ticket?")) {
+        return;
+    }
+
+    const updated = tickets.filter(item => item !== record);
+
+    if (saveTickets(updated) && editing === record) {
+        closeForm();
+    }
+}
+
+
+
 
 function renderCollection() {
 collection.replaceChildren();
