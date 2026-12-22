@@ -137,11 +137,46 @@ progress {
     accent-color: #b99a6b;
 }
 
+#settings div {
+  background: #242424;
+  margin-bottom: 16px;
+  padding: 20px;
+  border-radius: 8px;
+}
+
 #filters:not([hidden]), #summary {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 20px;
+}
+
+#theme {
+  margin-top: 12px;
+  max-width: 240px;
+}
+
+.light {
+  background: #faf6ec;
+  color: #31281f;
+}
+
+.light nav {
+  color: #625342;
+  border-color: #dfd4bd;
+}
+
+.light header, .light [aria-pressed="true"], .light #summary strong {
+    color: #805a20;
+}
+
+.light form, .light #summary div, .light #settings div {
+    background: #eee4cf;
+}
+
+.light input, .light select, .light textarea {
+  background: #fffdf7;
+  color-scheme: light;
 }
 
 #collection {

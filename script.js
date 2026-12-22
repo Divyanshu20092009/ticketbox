@@ -15,8 +15,9 @@ const removePhoto = document.querySelector("#removePhoto");
 
 const filters = document.querySelector("#filters");
 const [search, year, cinema, sort] = filters.children;
-const [collectionTab, statsTab] = document.querySelectorAll("nav button");
-const [library, statistics] = document.querySelectorAll("main section");
+const tabs = document.querySelectorAll("nav button");
+const theme = document.querySelector("#theme");
+const themeKey = "ticketbox-theme";
 
 function restoreTickets() {
     try {
@@ -77,7 +78,7 @@ function saveTickets(updated, created = false) {
 
 
 function showForm(record = null) {
-    showStatistics(false);
+    showView("library");
     closeForm();
 
     if (record) {
@@ -303,12 +304,29 @@ for (const record of matches) {
 }
 }
 
-function showStatistics(active) {
-    statistics.hidden = !active;
-    library.hidden = active;
-    ticketForm.style.display = active ? "none" : "";
-    collectionTab.setAttribute("aria-pressed", !active);
-    statsTab.setAttribute("aria-pressed", active);
+function applyTheme(value) {
+    theme.value =  value === "light" ? "light" : "dark";
+    document.body.classList.toggle("light", theme.value === "light");
+}
+
+function changeTheme()  {
+    applyTheme(theme.value);
+
+    try {
+        localStorage.setItem(themeKey, theme.value);
+    } catch {
+        alert("apperance changed for this page only. the preference could not be saved.");
+    }
+}
+
+function showView(view) {
+    for (const tab of tabs) {
+        const id = tab.getAttribute("aria-controls");
+        document.getElementById(id).hidden = id !== view;
+        tab.setAttribute("aria-pressed", id === view);
+    }
+
+    ticketForm.style.display = view === "library" ? "" : "none";
 }
 
 function renderStatistics(cinemaCount, latestYear) {
@@ -359,12 +377,19 @@ if (latestYear) {
 
 }
 
-collectionTab.onclick = () => showStatistics(false);
-statsTab.onclick = () => showStatistics(true);
+for ( const tab of tabs) {
+    tab.onclick = () => showView(tab.getAttribute("aria-controls"));
+}
 
 addTicket.addEventListener("click", () => showForm());
 cancel.addEventListener("click", closeForm);
 ticketForm.addEventListener("submit", submitTicket);
 fields.photo.addEventListener("change", validatePhoto);
 filters.addEventListener("input", renderCollection);
+theme.onchange = changeTheme;
+try {
+    applyTheme(localStorage.getItem(themeKey));
+} catch {
+    applyTheme("dark");
+}
 restoreTickets();

@@ -15,7 +15,7 @@
     <nav>
         <button aria-controls="library" aria-pressed="true">Collection</button>
         <button aria-controls="statistics" aria-pressed="false">Statistics</button>
-        <span>Settings</span>
+        <button aria-controls="settings" aria-pressed="false">Settings</button>
     </nav>
     <main>
         <form id="ticketForm" hidden>
@@ -91,6 +91,17 @@
         </div>
         <h2 id="activityTitle"></h2>
         <div id="activity"></div>
+        </section>
+        <section id="settings" hidden>
+            <h1>Settings</h1>
+            <div>
+                <h2 id="appearance">Appearance</h2>
+                <select id="theme" aria-labelledby="appearance">
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                </select>
+            </div>
+        </section>
     </section>
         <template id="ticket">
             <article>
