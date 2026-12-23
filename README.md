@@ -47,4 +47,8 @@ They remain available after refreshing the page
 
 ## SCREENSHOT
 <img width="938" height="430" alt="Screenshot 2026-12-22 224525" src="https://github.com/user-attachments/assets/51bee0ff-ede2-42c4-bc76-25e4a2dbbbd0" />
+<img width="302" height="221" alt="Screenshot 2026-12-22 223513" src="https://github.com/user-attachments/assets/887254ca-15be-4680-b637-f9d07e0e5200" />
 
+<img width="919" height="437" alt="Screenshot 2026-12-22 224550" src="https://github.com/user-attachments/assets/3096a86a-9105-4c1f-95d1-c67f8d5fc2b9" />
+<img width="899" height="370" alt="Screenshot 2026-12-22 224559" src="https://github.com/user-attachments/assets/0ffe669a-a579-496a-9dfb-d13ee6e76afc" />
+<img width="302" height="221" alt="Screenshot 2026-12-22 223513" src="https://github.com/user-attachments/assets/d9a45b1f-6b75-4946-a31f-ad07849f93d7" />
